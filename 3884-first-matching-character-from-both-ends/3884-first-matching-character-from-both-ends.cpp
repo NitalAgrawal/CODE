@@ -1,19 +1,17 @@
 class Solution {
 public:
     int firstMatchingIndex(string s) {
-        int  l=0;
-         int r=s.length()-1;
-         
-         while(l<=r){
-             if(s[l] == s[r]){
-                return l;
+        int ans = -1;
+        int low =0;
+        int high = s.length()-1;
+        while(low<=high){
+            if(s[low]== s[high]){
+                ans = low;
                 break;
-             }
-             else{
-                l++;
-                r--;
-             }
-         }
-         return -1;
+            }
+            low++;
+            high--;
+        }
+        return ans;
     }
 };
